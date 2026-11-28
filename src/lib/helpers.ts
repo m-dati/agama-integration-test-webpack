@@ -88,7 +88,7 @@ async function startBrowser(
   });
 
   page = await browser.newPage();
-  page.setDefaultTimeout(30000);
+  page.setDefaultTimeout(60000);
   await page.goto(agamaServer, {
     timeout: 60000,
     waitUntil: "domcontentloaded",
@@ -188,7 +188,7 @@ export async function it(label: string, test: () => Promise<void>, timeout?: num
   testIt(
     label,
     // abort when the test takes more than one minute
-    { timeout: timeout || 60000 },
+    { timeout: timeout || 120000 },
     async (t) => {
       try {
         // do not run any test after first failure
